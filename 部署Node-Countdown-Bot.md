@@ -112,3 +112,20 @@ vim config.json
 }
 ```
 
+# 使用 systemd
+
+```ini
+[Unit]
+Description=CountdownBot service
+After=network.target rc-local.service
+Requires=rc-local.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/bot/Node-Countdown-Bot
+User=root
+Group=root
+ExecStart=/usr/bin/node /opt/bot/Node-Countdown-Bot/run.js
+RemainAfterExit=yes
+```
+
