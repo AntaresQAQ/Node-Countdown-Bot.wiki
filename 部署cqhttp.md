@@ -23,25 +23,23 @@ cd /opt/bot/cqhttp
 ./go-cqhttp
 ```
 
-按下<key>Ctrl</key>+<key>C</key>退出，此时文件夹内会自动生成默认的`config.json`文件
-
-编辑`config.json`和下面一致
+按下<kbd>Ctrl</kbd>+<kbd>C</kbd>退出，此时文件夹内会自动生成默认的`config.json`文件
 
 ```json
 {
-    "uin": <QQ号码>,
-    "password": "<QQ密码>",
+    "uin": 0,
+    "password": "",
     "encrypt_password": false,
     "password_encrypted": "",
     "enable_db": true,
-    "access_token": "<一段随机字符串作为AccessToken>",
+    "access_token": "",
     "relogin": true,
     "relogin_delay": 3,
     "ignore_invalid_cqcode": false,
     "force_fragmented": true,
-    "heartbeat_interval": 180,
+    "heartbeat_interval": 0,
     "http_config": {
-        "enabled": false,
+        "enabled": true,
         "host": "0.0.0.0",
         "port": 5700,
         "timeout": 0,
@@ -49,7 +47,7 @@ cd /opt/bot/cqhttp
     },
     "ws_config": {
         "enabled": true,
-        "host": "127.0.0.1",
+        "host": "0.0.0.0",
         "port": 6700
     },
     "ws_reverse_servers": [
@@ -67,6 +65,8 @@ cd /opt/bot/cqhttp
 }
 ```
 
+编辑`config.json`
+
 需要必须修改的地方为：
 
 - `uin`: QQ号码
@@ -75,9 +75,9 @@ cd /opt/bot/cqhttp
 
 建议修改的地方为：
 
-- `heartbeat_interval`：心跳包间隔，视情况而定，这里使用180秒（三分钟）
-- `http_config.enabled`: 关闭http，默认使用ws
-- `ws_config.host`: 改为`127.0.0.1`更加安全
+- `heartbeat_interval`：心跳包间隔，视情况而定，单位为秒
+- `http_config.enabled`: 建议改为`false`关闭http，仅使用ws
+- `ws_config.host`: 如果部署在同一台机器上建议改为`"127.0.0.1"`更加安全
 
 再次执行`./go-cqhttp`，未开启设备锁即可成功登陆，如果账号开启了设备锁请按照提示操作后也可成功登陆。
 
