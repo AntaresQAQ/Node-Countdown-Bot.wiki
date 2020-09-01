@@ -67,7 +67,7 @@ cd /opt/bot/cqhttp
 
 编辑`config.json`
 
-需要必须修改的地方为：
+**必须**修改的地方为：
 
 - `uin`: QQ号码
 - `password`: QQ密码
